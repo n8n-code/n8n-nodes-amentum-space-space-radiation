@@ -3,32 +3,32 @@ import { trappedDescription } from './resources/trapped';
 import { gcrDescription } from './resources/gcr';
 
 export class AmentumSpaceSpaceRadiation implements INodeType {
-	description: INodeTypeDescription = {
-		displayName: 'Amentum Space Space Radiation',
-		name: 'N8nDevAmentumSpaceSpaceRadiation',
-		icon: { light: 'file:./amentum-space-space-radiation.svg', dark: 'file:./amentum-space-space-radiation.dark.svg' },
-		group: ['input'],
-		version: 1,
-		subtitle: '={{\$parameter["operation"] + ": " + \$parameter["resource"]}}',
-		description: 'Space radiation risks human cancer and spacecraft electronics failure. Primary types:',
-		defaults: { name: 'Amentum Space Space Radiation' },
-		usableAsTool: true,
-		inputs: [NodeConnectionTypes.Main],
-		outputs: [NodeConnectionTypes.Main],
-		credentials: [
-			{
-				name: 'N8nDevAmentumSpaceSpaceRadiationApi',
-				required: true,
-			},
-		],
-		requestDefaults: {
-			baseURL: '={{\$credentials.url}}',
-			headers: {
-				Accept: 'application/json',
-				'Content-Type': 'application/json',
-			},
-		},
-		properties: [
+        description: INodeTypeDescription = {
+                displayName: 'Amentum Space Space Radiation',
+                name: 'N8nDevAmentumSpaceSpaceRadiation',
+                icon: { light: 'file:./amentum-space-space-radiation.svg', dark: 'file:./amentum-space-space-radiation.dark.svg' },
+                group: ['input'],
+                version: 1,
+                subtitle: '={{\$parameter["operation"] + ": " + \$parameter["resource"]}}',
+                description: 'Space radiation risks human cancer and spacecraft electronics failure. Primary types:',
+                defaults: { name: 'Amentum Space Space Radiation' },
+                usableAsTool: true,
+                inputs: [NodeConnectionTypes.Main],
+                outputs: [NodeConnectionTypes.Main],
+                credentials: [
+                        {
+                                name: 'N8nDevAmentumSpaceSpaceRadiationApi',
+                                required: true,
+                        },
+                ],
+                requestDefaults: {
+                        baseURL: '={{\$credentials.url}}',
+                        headers: {
+                                Accept: 'application/json',
+                                'Content-Type': 'application/json',
+                        },
+                },
+                properties: [
 		{
 			"displayName": "Resource",
 			"name": "resource",
@@ -50,6 +50,6 @@ export class AmentumSpaceSpaceRadiation implements INodeType {
 		},
 		...trappedDescription,
 		...gcrDescription
-		],
-	};
+                ],
+        };
 }
